@@ -158,10 +158,7 @@
   img {
     max-width: 175px;
     border-radius: 10px; // square with rounded corners (theme default was 50%, a circle)
-    // crop non-square photos to a square
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center top;
+    // show the photo at its own (portrait) proportions, uncropped
     // no frame around the photo (theme default added 5px padding and a 1px border on wide screens)
   }
 }
