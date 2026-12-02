@@ -7,7 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
-<p>I think of teaching as a holistic practice covering what happens before, during, and after class. My aim is to create an environment where students from different backgrounds can learn, and to give them practical methods for doing so. I have taught courses in microeconomics, development economics, statistics, and econometrics at Columbia and the Harvard Kennedy School, where I received the Graduate Student Instructor Award, and I have served as my department’s Lead Teaching Fellow.</p>
+<p>I think of teaching as one process covering what happens before, during, and after class. My aim is to create an inclusive environment where students from different backgrounds can learn, and to facilitate their understanding of complex concepts through active engagement. I have taught courses in microeconomics, development economics, statistics, and econometrics at Columbia and the Harvard Kennedy School, where I received the Graduate Student Instructor Award, and I have served as my department’s Lead Teaching Fellow.</p>
 
 <p>One student described my teaching this way:</p>
 
@@ -16,16 +16,17 @@ author_profile: true
 </blockquote>
 
 {% comment %}
-  One section per course, ordered by most recent term.
+  One section per course.
   Each course is a file in _teaching/ with:
     title  - course name (shown as the heading)
     terms  - list of terms taught, e.g. ["Spring 2026", "Spring 2025"]
-    date   - date of the most recent term (only used for ordering)
+    order  - position on this page (1 = top)
+    quotes - optional list of student comments, shown under a "Student Comments" button
   Anything written below the closing --- of the file is shown as the description.
   Courses are not links; individual course pages are turned off in _config.yml.
 {% endcomment %}
 
-{% assign courses = site.teaching | sort: "date" | reverse %}
+{% assign courses = site.teaching | sort: "order" %}
 {% for course in courses %}
 <div class="teaching-course">
   <h3 class="teaching-course__title">{{ course.title }}</h3>
@@ -33,6 +34,15 @@ author_profile: true
   {% assign description = course.content | strip %}
   {% if description != "" %}
   <div class="teaching-course__description">{{ course.content | markdownify }}</div>
+  {% endif %}
+  {% if course.quotes and course.quotes.size > 0 %}
+  <details class="teaching-course__quotes">
+    <summary>Student Comments</summary>
+    <ul>
+      {% for quote in course.quotes %}<li>{{ quote | escape }}</li>
+      {% endfor %}
+    </ul>
+  </details>
   {% endif %}
 </div>
 {% endfor %}

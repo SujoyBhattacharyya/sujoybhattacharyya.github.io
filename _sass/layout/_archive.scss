@@ -264,4 +264,87 @@
   .teaching-course__description p {
     margin: 0 0 0.5em;
   }
+
+  // collapsed "Student Comments" button; click to show the student comments
+  .teaching-course__quotes {
+    summary {
+      display: inline-block;
+      cursor: pointer;
+      padding: 0.2em 0.8em;
+      font-size: $type-size-6;
+      border: 1px solid var(--global-border-color);
+      border-radius: 4px;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "\25B8"; // right-pointing triangle
+        display: inline-block;
+        margin-right: 0.4em;
+        transition: transform 0.15s;
+      }
+
+      &:hover {
+        background-color: var(--global-border-color);
+      }
+    }
+
+    &[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    // quotes: inset and italic, no side rule
+    ul {
+      list-style: none;
+      margin: 0.75em 0 0 1.5em;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.75em;
+      font-style: italic;
+    }
+  }
+}
+
+/*
+   Fieldwork page: grid of photos (listed in _data/fieldwork.yml)
+   ========================================================================== */
+
+.fieldwork-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25em;
+
+  @include breakpoint($small) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fieldwork-photo {
+  display: block; // theme figures are flex rows; stack photo and caption instead
+  margin: 0;
+
+  a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    // every tile the same shape; the full photo opens on click
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  figcaption {
+    margin-top: 0.4em;
+    font-family: inherit; // match the page text, not the theme's serif captions
+    font-size: $type-size-6;
+    color: var(--global-text-color-light);
+  }
 }
