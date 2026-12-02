@@ -8,7 +8,9 @@ redirect_from:
 ---
 
 
-I am a PhD candidate in Sustainable Development at Columbia University. I am interested in how organizations work to alleviate poverty, combat climate change, and represent their constituencies. My work focuses on poverty alleviation and development in India, with projects on farmer cooperative irrigation, deciphering political messages in politicians' speeches, and how subsidies and taxes affect the adoption of electric vehicles. My work combines data from extensive embedded fieldwork with hard-to-find data that I scrape and clean.
+I am a PhD candidate in Sustainable Development at Columbia University. I am **interested in how public and private institutions alleviate poverty, combat climate change, and represent their constituencies**. I use tools from public economics, development economics, and causal inference, combined with insights from environmental sciences and political economy.
+
+I focus on India, with projects on providing irrigation to farmer cooperatives, deciphering political messages in politicians' speeches, and how subsidies and taxes affect the adoption of electric vehicles. My research combines data from extensive embedded fieldwork with hard-to-find data from government portals, unstructured text, and satellites.
 
 I am a passionate teacher, and I dedicate extensive time to creating materials for teaching quantitative methods ([examples here](/teaching/)).
 
